@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DΞXTЯӨY | V5.7 GOD MODE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Rajdhani:wght@300;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #ffcc00; --bg: #000; --card: #0a0a0a; --text: #fff; --border: #222; --glow: 0 0 20px rgba(255, 204, 0, 0.4); }
+        body.theme-pink { --primary: #ff69b4; --bg: #1a0a12; --card: #2d121f; --text: #ffcce6; --border: #ff69b4; --glow: 0 0 20px #ff69b4; }
+        body.theme-emerald { --primary: #2ecc71; --bg: #0a1a11; --card: #122d1e; --text: #ccffe0; --border: #2ecc71; --glow: 0 0 20px #2ecc71; }
+        body.theme-lava { --primary: #ff4500; --bg: #1a0a00; --card: #2d1200; --text: #ffccbc; --border: #ff4500; --glow: 0 0 20px #ff4500; }
+        body.theme-ocean { --primary: #00d2ff; --bg: #001a1a; --card: #002d2d; --text: #ccf2ff; --border: #00d2ff; --glow: 0 0 20px #00d2ff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; transition: 0.3s; }
+        body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; min-height: 100vh; width: 100vw; overflow-x: hidden; }
+        .container { width: 100%; min-height: 100vh; padding: 25px 20px; display: flex; flex-direction: column; }
+        
+        /* LIVE CLOCK STYLE */
+        .clock-box { text-align: center; font-family: 'Orbitron', sans-serif; font-size: 10px; color: var(--primary); letter-spacing: 2px; margin-bottom: 10px; opacity: 0.8; }
+        
+        .header h1 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--primary); text-shadow: var(--glow); letter-spacing: 3px; text-align: center; }
+        .welcome-text { font-size: 14px; font-weight: 900; font-style: italic; color: var(--primary); letter-spacing: 2px; margin: 5px 0 20px; text-transform: uppercase; text-align: center; }
+
+        .nav-bar { display: flex; gap: 8px; margin-bottom: 20px; background: var(--card); padding: 5px; border-radius: 15px; border: 1px solid var(--border); }
+        .nav-btn { flex: 1; padding: 12px 5px; border: none; background: transparent; color: var(--text); border-radius: 10px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 900; opacity: 0.4; }
+        .nav-btn.active { background: var(--primary); color: #000; opacity: 1; box-shadow: var(--glow); }
+
+        .page { display: none; animation: slideUp 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .form-grid { display: flex; flex-direction: column; gap: 12px; }
+        .label { display: block; font-size: 11px; color: var(--primary); margin-bottom: 4px; font-family: 'Orbitron', sans-serif; font-weight: 900; }
+        input, textarea { width: 100%; background: var(--card); border: 1px solid var(--border); padding: 15px; color: var(--text); border-radius: 12px; font-size: 15px; outline: none; }
+        input:focus { border-bottom: 3px solid var(--primary); }
+        
+        .btn-exec { width: 100%; padding: 22px; background: var(--primary); border: none; color: #000; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 16px; border-radius: 15px; cursor: pointer; margin-top: 20px; text-transform: uppercase; box-shadow: var(--glow); }
+        
+        .stat-box { background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 15px; margin-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .t-btn { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: bold; font-size: 10px; cursor: pointer; }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="container">
+        <div class="clock-box" id="liveClock">00:00:00 - WED, 04 MAR 2026</div>
+
+        <div class="header">
+            <h1 id="topTitle">DΞXTЯӨY STORE</h1>
+            <div id="greetText" class="welcome-text">👑 𝙎𝙀𝙇𝘼𝙈𝘼𝙏 𝘿𝘼𝙏𝘼𝙉𝙂 👑</div>
+        </div>
+
+        <div class="nav-bar">
+            <button class="nav-btn active" onclick="showPage('user', this)">USER</button>
+            <button class="nav-btn" onclick="showPage('admin', this)">ADMIN</button>
+            <button class="nav-btn" onclick="showPage('profile', this)">PROFIL</button>
+        </div>
+
+        <div id="formPage" class="page active">
+            <div class="form-grid">
+                <div class="q-box"><span class="label">CARI / JUAL</span><input type="text" id="type" placeholder="JUAL"></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="q-box"><span class="label">ID AKUN</span><input type="text" id="akun"></div>
+                    <div class="q-box"><span class="label">HARGA</span><input type="text" id="harga"></div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="q-box"><span class="label">LOG</span><input type="text" id="log"></div>
+                    <div class="q-box"><span class="label">BIND</span><input type="text" id="bind"></div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="q-box"><span class="label">EX / INC</span><input type="text" id="exinc"></div>
+                    <div class="q-box" id="nameBox"><span class="label">NAMA LU</span><input type="text" id="nameInput" placeholder="Fatir"></div>
+                </div>
+                <div class="q-box"><span class="label">SPEK SINGKAT AKUN</span><textarea id="spek" style="height: 80px;"></textarea></div>
+            </div>
+            <button class="btn-exec" onclick="doGenerate()">GENERATE JAPOST</button>
+        </div>
+
+        <div id="profilePage" class="page">
+            <div style="background:var(--card); padding:20px; border-radius:20px; border:1px solid var(--border); text-align:center; margin-bottom:20px;">
+                <div style="width:50px; height:50px; background:var(--primary); border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:25px; color:#000; font-weight:bold;">$</div>
+                <h2 id="ownerLabel" style="font-family:'Orbitron'; font-size:15px;">OWNER PANEL</h2>
+                <div class="stat-box">
+                    <span style="font-size:12px;">TOTAL JAPOST:</span>
+                    <span id="copyCount" style="font-weight:bold; color:var(--primary);">0</span>
+                </div>
+            </div>
+
+            <div class="form-grid" style="background:var(--card); padding:15px; border-radius:15px; margin-bottom:20px;">
+                <span class="label">CONFIG BRANDING</span>
+                <input type="text" id="storeName" oninput="saveConfig()" placeholder="Nama Toko">
+                <input type="text" id="tagName" oninput="saveConfig()" placeholder="Nama Tag">
+            </div>
+
+            <span class="label">THEME ENGINE</span>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:10px;">
+                <button class="t-btn" onclick="setTheme('dark')">GOLD</button>
+                <button class="t-btn" onclick="setTheme('pink')">PINK</button>
+                <button class="t-btn" onclick="setTheme('emerald')">GREEN</button>
+                <button class="t-btn" onclick="setTheme('lava')">LAVA</button>
+                <button class="t-btn" onclick="setTheme('ocean')">OCEAN</button>
+                <button class="t-btn" onclick="setTheme('white')">LIGHT</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'USER';
+        let count = localStorage.getItem('count') || 0;
+
+        // CLOCK LOGIC
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('liveClock').innerText = now.toLocaleString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + " - " + now.toDateString().toUpperCase();
+        }, 1000);
+
+        window.onload = () => {
+            document.getElementById('copyCount').innerText = count;
+            if(localStorage.getItem('storeName')) document.getElementById('storeName').value = localStorage.getItem('storeName');
+            if(localStorage.getItem('tagName')) document.getElementById('tagName').value = localStorage.getItem('tagName');
+            if(localStorage.getItem('theme')) setTheme(localStorage.getItem('theme'));
+        };
+
+        function saveConfig() {
+            localStorage.setItem('storeName', document.getElementById('storeName').value);
+            localStorage.setItem('tagName', document.getElementById('tagName').value);
+        }
+
+        function setTheme(theme) {
+            document.getElementById('mainBody').className = (theme === 'dark' || !theme) ? '' : 'theme-' + theme;
+            localStorage.setItem('theme', theme);
+        }
+
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (pageId === 'profile') document.getElementById('profilePage').classList.add('active');
+            else {
+                currentMode = pageId.toUpperCase();
+                document.getElementById('formPage').classList.add('active');
+                document.getElementById('nameBox').style.display = (currentMode === 'ADMIN') ? 'none' : 'block';
+                document.getElementById('topTitle').innerText = `JAPOST ${currentMode}`;
+            }
+        }
+
+        function doGenerate() {
+            count++;
+            localStorage.setItem('count', count);
+            document.getElementById('copyCount').innerText = count;
+
+            const b = { store: document.getElementById('storeName').value || 'DΞXTЯӨY SƬӨЯΞ', tag: document.getElementById('tagName').value || 'DΞXTЯӨY SƬӨЯΞ' };
+            const v = { type: document.getElementById('type').value || '-', akun: document.getElementById('akun').value || '-', harga: document.getElementById('harga').value || '-', log: document.getElementById('log').value || '-', bind: document.getElementById('bind').value || '-', exinc: document.getElementById('exinc').value || '-', name: document.getElementById('nameInput').value || 'Fatir', spek: document.getElementById('spek').value || '-' };
+
+            const div = "​▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃";
+            const sub = "━━━━━━━━━━━━━━━━━━";
+            let tagP = (currentMode === 'USER') ? "『𝗔𝗡』" : "『𝗔𝗗𝗠𝗜𝗡』";
+            let nameRow = (currentMode === 'USER') ? `┣  NAMA LU : ${v.name}` : `┣  POST BY : ADMIN ${b.tag}`;
+
+            let msg = `​🫸 ${b.store} | OFFICIAL POST 🫷\n` +
+                      `​${tagP} ${b.tag} 々\n` +
+                      `​⚠️ ${currentMode === 'USER' ? 'BUKAN AKUN ADMIN' : 'AKUN ADMIN RESMI'}\n` +
+                      `${div}\n​💬 STATS LISTING\n${sub}\n` +
+                      `┏  CARI/JUAL : ${v.type}\n┣  ID AKUN : ${v.akun}\n┣  HARGA : ${v.harga}\n┣  LOG : ${v.log}\n┣  BIND : ${v.bind}\n┣  EX/INC : ${v.exinc}\n${nameRow}\n` +
+                      `​✨ SPEK SINGKAT\n${sub}\n📝 ${v.spek}\n${div}\n` +
+                      `​🛡️ REKBER / MC\n👤 ${b.tag} (𝘼𝙈𝘼𝙉𝘼𝙃)\n` +
+                      `​📢 NOTE:\nWaspada penipuan! Selalu gunakan jasa admin resmi agar transaksi kamu 100% Aman.\n${div}`;
+
+            navigator.clipboard.writeText(msg).then(() => {
+                alert("SUCCESS! TOTAL JAPOST: " + count);
+                window.location.href = "https://chat.whatsapp.com/DrVRA9neYuKBERfnqJR0Z8";
+            });
+        }
+    </script>
+</body>
+</html>
